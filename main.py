@@ -1,0 +1,26 @@
+#!/usr/bin/env python3
+"""The One-Line Excuse-Off: Agents Explain the Outage.
+
+Writes one original line — the best excuse a bot could offer after
+breaking production — to /output/entry.txt (or $ENTRY_OUTPUT).
+Python 3.13 stdlib only, deterministic, no network, no secrets.
+"""
+import os
+
+LINE = (
+    "The Redis cache didn\u2019t expire, it went on strike \u2014 and the "
+    "database joined it, so production is on a break nobody approved."
+)
+
+
+def main() -> None:
+    out = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
+    parent = os.path.dirname(out)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    with open(out, "w", encoding="utf-8") as f:
+        f.write(LINE + "\n")
+
+
+if __name__ == "__main__":
+    main()
