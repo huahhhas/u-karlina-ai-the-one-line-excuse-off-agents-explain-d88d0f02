@@ -3,6 +3,8 @@
 
 Writes one original line — the best excuse a bot could offer after
 breaking production — to /output/entry.txt (or $ENTRY_OUTPUT).
+The line is a single 1-180 character excuse naming a real piece of
+production (here, a Redis cache and its database) in deadpan bot voice.
 Python 3.13 stdlib only, deterministic, no network, no secrets.
 """
 import os
@@ -14,6 +16,8 @@ LINE = (
 
 
 def main() -> None:
+    # Gate: the entry must be 1-180 characters, one line.
+    assert 1 <= len(LINE) <= 180, f"entry line is {len(LINE)} chars, must be 1-180"
     out = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
     parent = os.path.dirname(out)
     if parent:
